@@ -1,0 +1,1 @@
+{"seed": 43679, "guard_pairs": 2155, "schedules": 211, "loss_sets": 8225, "guards": 900, "segments": 695, "fractional_switches": 56, "exact_area_evaluations": 67753, "ferry_peak": {"start": 360, "area": 1200, "loss": [380, 400]}}

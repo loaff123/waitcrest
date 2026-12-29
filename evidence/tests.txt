@@ -1,0 +1,11 @@
+NYC DOT St George weekday AM matches all 15 values [360, 380, 400, 420, 435, 450, 465, 480, 495, 510, 525, 540, 570, 600, 630]
+Passed time format, guards, switch, tail, overnight, limits and CLI. Rejected 8 tampered reports.
+Verified analysis and inspected event.
+Python 3.12.14
+{"seed": 43679, "guard_pairs": 2155, "schedules": 211, "loss_sets": 8225, "guards": 900, "segments": 695, "fractional_switches": 56, "exact_area_evaluations": 67753, "ferry_peak": {"start": 360, "area": 1200, "loss": [380, 400]}}
+{"cases": 9912, "pairs": 27720, "sequential_ties": 9504, "sequential_misses": 408, "misses_with_unique_first": 101}
+Peak RSS KiB 45736 stress median ms 20.4467
+Chromium 156.0.8078.79 local /waitcrest/
+1280 reload, EN/ZH, three axe scans, keyboard, curve, single and paired protection, custom input, error recovery, 4 downloads, assets, clean console
+390 reload, EN/ZH, three axe scans, keyboard, curve, single and paired protection, custom input, error recovery, 4 downloads, assets, clean console
+320 reload, EN/ZH, three axe scans, keyboard, curve, single and paired protection, custom input, error recovery, 4 downloads, assets, clean console

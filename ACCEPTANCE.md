@@ -1,0 +1,9 @@
+# Gates set before implementation
+Any failed check blocks release. Use a single CPU process for the solver. Preserve fixtures and benchmark timings.
+* Reproduce the St George weekday morning departure facts from NYC DOT. Simulate loss, never present measured delays. Export and replay a named event and a protection comparison.
+* Compute a continuous piecewise linear worst excess wait curve with rational knots. Every segment has a single realizable cancellation set. Find the exact worst event and the worst score after protecting each individual optional departure. Non-integer internal switches must be tested.
+* Verify all protection scores, peaks, segments and witnesses with independent exhaustive small-case enumeration (at least 150 schedules including the public example, fixed seed, endpoints and interior intersections). Reject corrupted scenarios and malformed or oversized inputs. Test a final departure guarantee and overnight times.
+* Compare to exhaustive enumeration on identical small inputs and to greedy cancellation on identical rolling start events. Retain failures and ties. On 180 departures and 6 losses including protection analysis, median below 3 seconds and Node RSS below 512 MiB.
+* Run the real project subpath in Chromium at desktop, 390 and 320 pixels. Validate EN/ZH, keyboard, interactive inspection, edited and invalid input, protection and export replay, no resource or console errors, no serious or critical axe findings. Inspect screenshots. Rebuild from clean archives. Check provenance, privacy and licenses. Verify online deployment separately.
+
+Additional decision check before implementing paired protection. For every schedule with at least two cancellable departures, return one jointly optimal pair of protections. Verify by independent enumeration of all pairs on the same small schedules, compare with two sequential single decisions and exercise the joint action in the browser. Keep the same resource limits.

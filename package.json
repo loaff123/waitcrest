@@ -1,0 +1,1 @@
+{"name":"waitcrest","version":"1.0.0","private":true,"license":"MIT","type":"module","engines":{"node":">=22.18"},"scripts":{"test":"sh tests/run.sh"},"devDependencies":{"axe-core":"4.11.0","playwright":"1.62.1"}}
