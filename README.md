@@ -1,5 +1,7 @@
 # WaitCrest
 
+[Open the interactive timetable · 在线体验](https://loaff123.github.io/waitcrest/)
+
 Protecting the 06:40 and 09:00 ferries cuts the worst simulated extra wait from **26 min 40 s to 18 min 20 s** in the example below. Protecting the two highest-ranked individual departures, 06:20 and 06:40, leaves a 25-minute peak.
 
 WaitCrest helps a rider group or timetable planner test which departures matter most at a single stop. It plots the worst average extra wait for **every rolling start time** under a cancellation limit. Each section of the curve comes with a concrete set of lost trips. You can inspect which passengers are affected, guarantee a departure, or compare the best joint pair against your own choices.
