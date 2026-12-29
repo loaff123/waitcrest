@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaitCrest · Cancellation stress test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle fill='%23f88334' cx='15' cy='13' r='10'/%3E%3Cpath fill='%23083548' d='M0 13Q7 8 15 14T30 14V26H0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="logo"><svg aria-hidden="true" width="40" height="38" viewBox="0 0 40 38"><circle cx="21" cy="14" r="12" fill="#ff832f"/><path d="M1 16Q10 9 21 16T40 16V31Q31 38 20 31T1 31Z" fill="currentColor" stroke="#fff" stroke-width="2"/><path d="M1 24Q10 17 21 24T40 24" fill="none" stroke="white" stroke-width="2.5"/></svg>WaitCrest</div>
+<a href="#method" data-en="Method" data-zh="计算方法"></a>
+<button id="lang" lang="zh-Hans">简体中文</button>
+<button id="export" class="dark"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1V13M5 8l5 5 5-5M2 12v6h16v-6"/></svg><span data-en="Export JSON" data-zh="导出 JSON"></span></button>
+</div></header>
+<main>
+<div class="sky"><div class="wrap hero">
+<div class="intro">
+<div class="tag" id="route"></div>
+<h1 id="title"></h1>
+<div id="description"></div>
+</div>
+<svg class="harbor" aria-hidden="true" viewBox="0 0 540 165">
+<defs>
+<pattern id="lights" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" width="7" height="8" rx="1" fill="#103e50"/></pattern>
+<pattern id="rail" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 0V6" stroke="#123b4e"/></pattern>
+</defs>
+<circle cx="335" cy="77" r="56" fill="#ffbd66"/>
+<path fill="#bfdcdd" d="M48 134v-14h20v-10h13v7h12V92h15v-9h14v30h15V69h9v-7h3v7h7v37h17V93h22v39h120v-25h29V85h9V69h11v35h16V65h16v46h9V82h11V46h5V35h6V12h2v23h6v11h5v39h11V71h17v17h12v27h14V97h9v20h19v17Z"/>
+<path fill="#90bfc4" d="M295 136v-24h68v-12h30V88h17v20h24V94h22v-9h10v25h16v10h20v16Z"/>
+<path stroke="#204759" stroke-width="2" fill="none" d="M90 44q8-1 13 6 5-11 15-10m9-12q7-2 11 3 4-7 11-7m212 3q5-5 12-1 1-7 9-10"/>
+<path d="M0 133h505l-25 5 46 3-195 5 104 4-171 4-154-6 70-3-126-4 44-3Z" fill="#72bbc1"/>
+<g stroke="#14394b" fill="#fa8833" stroke-width="2">
+<path d="M250 78V32m-7 14h16m-16 7h16m15 20V48m-14 25 14-18 16 19" fill="none"/>
+<path d="M249 33h-22l7 5-7 4h22" fill="#e55526" stroke="none"/>
+<path d="M192 86V61h28v21m80 0V61h28v25"/>
+<path d="M190 63h32m76 0h32" stroke-width="6"/>
+<path d="M140 96V76h47l8 9h128l8-9h47v20"/>
+<path d="M134 76h55m140 0h55M132 94h254" stroke-width="4"/>
+<path d="M122 117V96h274v21Z"/>
+<path fill="url(#lights)" stroke="none" d="M144 80h40v9h-40zm192 0h39v9h-39zM126 100h267v8H126Z"/>
+<path d="M108 116l300-1-21 19H134Z" fill="#14394b"/>
+<path d="M131 111h258" stroke="#ffda94"/>
+<path d="M101 115h26v-7h-26zm290 0h26v-7h-26z" fill="url(#rail)" stroke-width="1"/>
+<path d="M215 124h89" stroke="#ffd285" stroke-dasharray="4 3"/>
+</g>
+<path d="M57 134h99m201 0h87m-270 7h69m64-3h88m-112 7h39" stroke="white" stroke-width="3"/>
+</svg>
+</div></div>
+<div class="wrap">
+<section class="tools">
+<div class="controls">
+<label><span data-en="Timetable" data-zh="时刻表"></span>
+<select id="preset">
+<option value="ferry" data-en="Staten Island Ferry" data-zh="史泰登岛渡轮"></option>
+<option value="uneven" data-en="Uneven intervals" data-zh="不等间隔"></option>
+<option value="night" data-en="Overnight" data-zh="跨夜班次"></option>
+<option value="custom" data-en="Custom" data-zh="自定义"></option>
+</select></label>
+<div><span data-en="Arrival period" data-zh="到达时段"></span><b id="period"></b></div>
+<div><span data-en="Window" data-zh="窗口长度"></span><b id="window"></b></div>
+<div><span data-en="Cancellations" data-zh="取消班次"></span><b id="budget"></b></div>
+</div>
+<details id="editor">
+<summary id="edit"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5h5m4 0h7M1 13h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="11" cy="13" r="2"/></svg><span data-en="Edit scenario" data-zh="编辑情景"></span></summary>
+<form id="form" novalidate>
+<label for="times" data-en="Departures in order (HH:MM)" data-zh="按顺序输入发车时刻（HH:MM）"></label>
+<textarea id="times" rows="3" maxlength="3000"></textarea>
+<small data-en="Separate times with spaces or commas. Use 24:00–47:59 for the following day. Only protections on listed departures carry over. Apply edits before exporting." data-zh="用空格或逗号分隔。次日时间请用 24:00–47:59。仅保留时刻表中已有的保障班次。导出前请先应用更改。"></small>
+<div class="fields">
+<label><span data-en="From" data-zh="开始时间"></span><input id="from"></label>
+<label><span data-en="Until" data-zh="结束时间"></span><input id="until"></label>
+<label><span data-en="Minutes" data-zh="窗口分钟数"></span><input type="number" id="width"></label>
+<label><span data-en="Max losses" data-zh="最多取消"></span><input type="number" id="k"></label>
+</div>
+<div role="alert" id="error"></div>
+<button class="dark" id="apply" data-en="Apply changes" data-zh="应用更改"></button>
+<button type="button" id="cancel" data-en="Discard edits" data-zh="放弃更改"></button>
+</form>
+</details>
+</section>
+<div class="grid">
+<section class="panel">
+<div class="row">
+<div><h2 data-en="Worst extra wait" data-zh="最坏平均额外等待"></h2>
+<div id="peakValue"></div></div>
+<button id="peak" data-en="Go to peak" data-zh="查看峰值"></button>
+</div>
+<p id="peakNote"></p>
+<div id="plot"><svg id="curve" aria-hidden="true"></svg></div>
+<input id="start" type="range" step="1" aria-labelledby="xaxis">
+<label id="xaxis" for="start" data-en="Window start · Drag to inspect" data-zh="窗口开始时间 · 拖动查看"></label>
+<div id="event" aria-live="polite"></div>
+<details id="breakdown">
+<summary data-en="Show the calculation" data-zh="查看计算过程"></summary>
+<p data-en="Each group contributes its extra wait multiplied by its share of the arrival window." data-zh="各组对平均值的贡献等于该组的额外等待乘以其到达时段占比。"></p>
+<div class="ledger"><table>
+<thead><tr>
+<th data-en="Arrive" data-zh="到达时段"></th>
+<th data-en="Planned" data-zh="原班次"></th>
+<th data-en="Board" data-zh="搭乘"></th>
+<th data-en="Extra (min)" data-zh="多等（分）"></th>
+<th data-en="Share" data-zh="占比"></th>
+</tr></thead><tbody id="groups"></tbody>
+</table></div>
+<p id="formula"></p>
+</details>
+</section>
+<section class="panel protects">
+<h2 data-en="Protect departures" data-zh="保障班次"></h2>
+<p data-en="Try one or two more guaranteed departures. Each row shows the new peak and its reduction in minutes." data-zh="新增一个或两个保障班次。每行显示新的全局峰值和降幅，单位为分钟。"></p>
+<div id="locked"></div>
+<button id="pair"></button>
+<div id="guards"></div>
+</section>
+</div>
+<section id="method">
+<h2 data-en="How the test works" data-zh="计算方法"></h2>
+<p data-en="Riders arrive uniformly throughout a rolling window and board the next departure, with unlimited capacity. Extra wait is the increase in average minutes per rider compared with the original timetable." data-zh="乘客在滑动窗口内均匀到达，搭乘下一班，运力不限。额外等待指相对于原时刻表，人均等待增加的分钟数。"></p>
+<p data-en="For each possible start, the curve uses the worst allowed set of cancellations. That set can change as the window moves. The curve covers continuous time between ticks. The slider steps through whole minutes and shows one scenario when several tie. Displayed values are rounded." data-zh="曲线取每个可能的窗口起点下最不利的取消组合，组合可能随窗口移动而变化。计算覆盖刻度间的连续时间。滑块按整分钟移动，并列时仅展示一种情景。显示数值已四舍五入。"></p>
+<p data-en="First and last departures always run. Even departures after the arrival period can be cancelled, delaying earlier riders. Protections rank by reduction in the global peak, with earlier times first for ties. The pair option gives one combination of two additional departures with the lowest possible peak. A lower peak may occur at a different time." data-zh="首末班固定运行。到达时段结束后的班次也可能取消，影响较早到达的乘客。保障方案按全局峰值降幅排序，同分时按时间先后排列。双班方案给出可使峰值最低的一组新增保障班次。新峰值可能出现在其他时刻。"></p>
+<p><span data-en="The ferry example uses weekday departures from St. George from 06:00 through 10:30, published by " data-zh="渡轮示例采用工作日 06:00 至 10:30 从圣乔治出发的班次，时刻表来源为"></span><a href="https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml">NYC DOT</a><span data-en=". Other presets are synthetic. All cancellations and rider arrivals are simulated." data-zh="。其他预设采用虚构时刻表。所有班次取消和乘客到达情况均为模拟。"></span></p>
+</section>
+<footer>WaitCrest · <a href="./LICENSE" data-en="MIT License" data-zh="MIT 许可证"></a></footer>
+</div>
+</main>
+</body>
+</html>
